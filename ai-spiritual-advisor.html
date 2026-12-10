@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A bilingual conversational prototype for exploring values and philosophical or religious perspectives through cited passages.">
+<title>AI Spiritual Advisor Case Study | Chi Wen (Michelle) Lo</title>
+<link rel="stylesheet" href="styles.css?v=76">
+<link rel="stylesheet" href="product-case-studies.css?v=7">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="index.html#top" aria-label="Back to portfolio home">
+<span class="brand-mark">CL</span>
+<span>
+<strong>Chi Wen (Michelle) Lo</strong>
+<small>Experience Designer</small>
+</span>
+</a>
+<nav class="nav-links" aria-label="Primary navigation">
+<a href="index.html#work">Work</a>
+<a href="index.html#fit">Job Fit</a>
+<a href="index.html#experience">Experience</a>
+<a href="index.html#contact">Contact</a>
+</nav>
+</header>
+<main>
+<section class="case-study case-study-page product-case" aria-labelledby="case-title">
+<a class="back-link" href="index.html#work">Back to projects</a>
+<div class="case-study-hero">
+<p class="section-kicker">Conversational AI Spiritual Advisor</p>
+<h1 id="case-title">AI Spiritual Advisor</h1>
+<p class="product-lede">Support personal reflection with traceable sources and clearly separated perspectives.</p>
+<div class="case-study-actions">
+<a class="button primary" href="https://ai-spiritual-advisor.replit.app" target="_blank" rel="noopener noreferrer">Live Demo<span class="sr-only"> (opens in a new tab)</span>
+</a>
+</div>
+<p class="prototype-note">Early release · UI/UX refinement ongoing</p>
+</div>
+<nav class="case-jump-links" aria-label="Case study sections">
+<a href="#overview">Overview</a>
+<a href="#context">Context</a>
+<a href="#conversation-example">Conversation</a>
+<a href="#features">Features</a>
+<a href="#experience">User journey</a>
+<a href="#decisions">Decisions</a>
+<a href="#implementation">Development</a>
+<a href="#status">Status &amp; next steps</a>
+</nav>
+<div class="case-study-grid product-context-grid">
+<article class="case-panel" id="overview">
+<p class="section-kicker">Product overview</p>
+<h2>How can AI support reflection while staying honest about sources, interpretation, and uncertainty?</h2>
+<p>The design hypothesis is that fluent advice alone is not enough for reflection across religious and philosophical traditions. A useful experience should help people understand where an idea comes from, distinguish interpretation from quotation, and retain their own judgment. I positioned the product as a reflection aid, with explicit limits around authority and decision-making.</p>
+<p>The initial audience is people exploring values, meaning, relationships, or uncertainty through different traditions. The product is not positioned as therapy, medical care, divination, or a religious authority. These needs and boundaries guide the prototype; external user validation is still pending.</p>
+<dl class="facts-list product-facts">
+<div>
+<dt>My role</dt>
+<dd>Independent product designer and AI-assisted product developer. I defined the reflection experience, source structure, response boundaries, and review requirements, and directed iterative implementation with Replit Agent.</dd>
+</div>
+</dl>
+</article>
+<aside class="case-panel" id="context" aria-labelledby="context-title">
+<p class="section-kicker">At a glance</p>
+<h2 id="context-title">Product Context</h2>
+<dl class="facts-list">
+<div>
+<dt>Audience</dt>
+<dd>People exploring values, meaning, relationships, uncertainty, or life questions through religious, philosophical, and literary perspectives.</dd>
+</div>
+<div>
+<dt>Core problem</dt>
+<dd>Fluent AI advice can obscure its sources, blur differences between traditions, or present interpretation with unwarranted authority.</dd>
+</div>
+<div>
+<dt>Use context</dt>
+<dd>Ask a reflective question, explore one or several perspectives, inspect the cited material, and retain personal judgment about its relevance.</dd>
+</div>
+<div>
+<dt>Product format</dt>
+<dd>A bilingual browser-based conversational tool with text, voice, and a source library. It is a reflection aid, not therapy, medical care, or a religious authority.</dd>
+</div>
+<div>
+<dt>Project setting</dt>
+<dd>Independent, self-employed product development, publicly deployed on Replit as an early functional prototype.</dd>
+</div>
+<div>
+<dt>Validation</dt>
+<dd>The initial corpus is small and pending expert review. External usability testing and full evaluation are incomplete; no validated safety or clinical outcomes are claimed.</dd>
+</div>
+</dl>
+</aside>
+</div>
+<article class="case-panel" id="conversation-example" aria-labelledby="conversation-title">
+<p class="section-kicker">Conversation example</p>
+<h2 id="conversation-title">A conversation in practice</h2>
+<p>The example below follows one question from the user’s message through cited perspectives to prompts for further reflection.</p>
+</article>
+<figure class="product-screenshot">
+<a href="assets/case-studies/ai-spiritual-advisor-conversation.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open full-size conversation example">
+<img src="assets/case-studies/ai-spiritual-advisor-conversation.jpg" width="1280" height="1860" alt="AI Spiritual Advisor conversation about attitudes toward life, showing source passages, interpretations, reflection prompts, limitations, and citations." loading="lazy">
+</a>
+<figcaption>The response distinguishes source passages, interpretation, and AI-generated reflection. Limitations and source cards remain visible, with passages marked pending review.</figcaption>
+</figure>
+<article class="case-panel" id="features" aria-labelledby="features-title">
+<div class="case-panel-heading">
+<p class="section-kicker">Product capabilities &amp; direction</p>
+<h2 id="features-title">Key Features &amp; System Design</h2>
+<p>The system design connects source credibility, response review, personalization, and user autonomy.</p>
+</div>
+<div class="feature-legend" aria-label="Feature status legend">
+<span class="feature-legend-item"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.5a7.5 7.5 0 0 0 0 15Z" fill="currentColor"/></svg>Partially implemented</span>
+<span class="feature-legend-item"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2.3 2.3"/></svg>Planned</span>
+</div>
+<ol class="feature-list approved-feature-list">
+<li>
+<section aria-labelledby="feature-1-title">
+<div class="feature-heading has-status">
+<h3 class="feature-title" id="feature-1-title">Cross-Tradition Philosophical Knowledge System</h3>
+<span class="feature-status-icon" role="img" aria-label="Partially implemented" title="Partially implemented" data-status="partial"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.5a7.5 7.5 0 0 0 0 15Z" fill="currentColor"/></svg></span>
+</div>
+<span class="feature-description">Draw on philosophical and spiritual knowledge across cultures, historical periods, and intellectual traditions while preserving their distinct contexts.</span>
+</section>
+</li>
+<li>
+<section aria-labelledby="feature-2-title">
+<div class="feature-heading has-status">
+<h3 class="feature-title" id="feature-2-title">Tradition-Aware, Source-Grounded AI Responses</h3>
+<span class="feature-status-icon" role="img" aria-label="Partially implemented" title="Partially implemented" data-status="partial"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.5a7.5 7.5 0 0 0 0 15Z" fill="currentColor"/></svg></span>
+</div>
+<span class="feature-description">Retrieve relevant source materials and contextual knowledge to support AI-generated responses rather than relying solely on the model&#x27;s general knowledge.</span>
+</section>
+</li>
+<li>
+<section aria-labelledby="feature-3-title">
+<div class="feature-heading has-status">
+<h3 class="feature-title" id="feature-3-title">Transparent Source Attribution</h3>
+<span class="feature-status-icon" role="img" aria-label="Partially implemented" title="Partially implemented" data-status="partial"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.5a7.5 7.5 0 0 0 0 15Z" fill="currentColor"/></svg></span>
+</div>
+<span class="feature-description">Present supporting passages, source information, historical context, and references to help users examine the basis of AI-generated guidance.</span>
+</section>
+</li>
+<li>
+<section aria-labelledby="feature-4-title">
+<div class="feature-heading">
+<h3 class="feature-title" id="feature-4-title">Independent AI Response Verification</h3>
+</div>
+<span class="feature-description">Introduce a separate verification layer designed to identify unsupported claims, doctrinal inconsistencies, and misleading simplifications.</span>
+</section>
+</li>
+<li>
+<section aria-labelledby="feature-5-title">
+<div class="feature-heading has-status">
+<h3 class="feature-title" id="feature-5-title">Personal Worldview &amp; Values Modeling</h3>
+<span class="feature-status-icon" role="img" aria-label="Planned: future development" title="Planned: future development" data-status="planned"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2.3 2.3"/></svg></span>
+</div>
+<span class="feature-description">Personalize reflective conversations around users&#x27; evolving values, beliefs, and philosophical perspectives without imposing a predetermined worldview.</span>
+</section>
+</li>
+<li>
+<section aria-labelledby="feature-6-title">
+<div class="feature-heading has-status">
+<h3 class="feature-title" id="feature-6-title">Autonomy-Preserving AI Guidance</h3>
+<span class="feature-status-icon" role="img" aria-label="Partially implemented" title="Partially implemented" data-status="partial"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.5a7.5 7.5 0 0 0 0 15Z" fill="currentColor"/></svg></span>
+</div>
+<span class="feature-description">Design reflective conversations that support independent thinking without claiming spiritual authority, prescribing life decisions, or encouraging emotional dependency.</span>
+</section>
+</li>
+</ol>
+<p class="feature-scope">Source permissions, automated response checks, and expert interpretation are separate forms of review. The initial sources remain pending expert review.</p>
+</article>
+<figure class="product-screenshot">
+<a href="assets/case-studies/ai-spiritual-advisor-library.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size ai-spiritual-advisor screenshot">
+<img src="assets/case-studies/ai-spiritual-advisor-library.png" width="1440" height="900" alt="AI Spiritual Advisor source library showing source details and pending review labels." loading="lazy">
+</a>
+<figcaption>The source library supports this conversation flow by making passage provenance and review status inspectable. The displayed passages are still pending expert review.</figcaption>
+</figure>
+<article class="case-panel" id="experience">
+<p class="section-kicker">Experience design</p>
+<h2>From first visit to everyday use</h2>
+<ol class="product-flow">
+<li>
+<h3>Choose a perspective</h3>
+<p>Ask by text or voice, then explore openly, focus on one tradition, or compare traditions side by side.</p>
+</li>
+<li>
+<h3>Follow a structured response</h3>
+<p>Read quoted passages, interpretation, AI reflection prompts, and limitations as distinct parts of the response.</p>
+</li>
+<li>
+<h3>Inspect the source</h3>
+<p>Open citation details to examine the passage, translation, context, edition, and source information.</p>
+</li>
+<li>
+<h3>Stay in control</h3>
+<p>Use text as a fallback, interrupt spoken playback, and manage conversation saving or deletion.</p>
+</li>
+</ol>
+</article>
+<article class="case-panel" id="decisions">
+<p class="section-kicker">Product decisions &amp; trade-offs</p>
+<h2>What shaped the first version</h2>
+<div class="decision-list">
+<section>
+<h3>Keep traditions distinct</h3>
+<p>I specified separate retrieval for comparison mode and a structure that distinguishes original texts, translations, commentary, and scholarly context.</p>
+<p class="tradeoff">
+<strong>Trade-off:</strong> Coverage can be incomplete; the interface should acknowledge gaps rather than manufacture agreement.</p>
+</section>
+<section>
+<h3>Check before displaying or speaking</h3>
+<p>The prototype retrieves permitted passages, drafts a response, and runs a separate automated check before showing or reading it aloud.</p>
+<p class="tradeoff">
+<strong>Trade-off:</strong> This adds latency. An AI check is not expert verification or a guarantee of accuracy.</p>
+</section>
+<section>
+<h3>Make source and interpretation inspectable</h3>
+<p>Citation cards expose source context, while AI reflection is a separately labeled layer tied to the cited material.</p>
+<p class="tradeoff">
+<strong>Trade-off:</strong> The first corpus is small, and formal human expert review has not yet been completed.</p>
+</section>
+</div>
+</article>
+<article class="case-panel" id="implementation">
+<p class="section-kicker">From requirements to a working product</p>
+<h2>AI-assisted build, product-led iteration</h2>
+<p>The concept evolved from AI reflection and voice coaching into a more focused bilingual reflection experience. I specified source provenance and knowledge layers, reviewed voice and text behavior, and requested iterations on language consistency, recording feedback, and reflections that stay tied to the cited passage. Replit Agent supported engineering implementation.</p>
+<h3 class="technical-heading">Implementation</h3>
+<p>A React and TypeScript interface connects to an Express API and PostgreSQL. Retrieval narrows the source material before language-model generation; a separate model pass checks the draft. Server-side AI integrations also handle transcription and speech. Source permissions and doctrinal review are treated as different checks.</p>
+</article>
+<article class="case-panel" id="status">
+<p class="section-kicker">Current status</p>
+<h2>Built to explore. Still being validated.</h2>
+<p>Publicly deployed early functional prototype with a small initial corpus. Automated checks and selected test cases exist, but the full evaluation suite, access-control hardening, expert review, and external usability testing remain incomplete. No validated safety, clinical, or market outcomes are claimed.</p>
+<p>Retrieval currently uses keywords and rules. Response verification is a separate pass using the same model, not expert review. Persistent worldview modeling and cross-conversation memory remain planned.</p>
+<h3 class="technical-heading">Next steps</h3>
+<ul class="next-steps">
+<li>
+<strong>Complete the evaluation foundation.</strong> Finish access-control work and the remaining adversarial tests before broader use.</li>
+<li>
+<strong>Bring in domain reviewers.</strong> Have qualified reviewers assess translations, interpretations, tradition-specific boundaries, and disagreement handling.</li>
+<li>
+<strong>Test the interaction.</strong> Evaluate source comprehension, voice interruption, bilingual reading, and response latency with external participants.</li>
+</ul>
+</article>
+<div class="case-ending">
+<a class="button primary" href="https://ai-spiritual-advisor.replit.app" target="_blank" rel="noopener noreferrer">Live Demo<span class="sr-only"> (opens in a new tab)</span>
+</a>
+<a class="button secondary" href="index.html#work">Explore other products</a>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<span>Chi Wen (Michelle) Lo</span>
+<span>AI Spiritual Advisor Case Study</span>
+</footer>
+<script src="script.js?v=52">
+</script>
+</body>
+</html>

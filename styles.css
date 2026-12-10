@@ -518,6 +518,18 @@ body.is-editing .profile-crop-controls {
   box-shadow: var(--shadow);
 }
 
+/* Compact the home-page cards while keeping the featured treatment intact. */
+#work .project-card {
+  min-height: 0;
+  justify-content: flex-start;
+  gap: 16px;
+}
+
+#work .project-card > .project-actions,
+#work .project-card > .project-link {
+  margin-top: auto;
+}
+
 .project-card[data-card-link] {
   cursor: pointer;
   transition: box-shadow 180ms ease, transform 180ms ease;

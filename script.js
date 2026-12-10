@@ -2,7 +2,7 @@ const links = [...document.querySelectorAll(".nav-links a")];
 const sections = links
   .map((link) => document.querySelector(link.getAttribute("href")))
   .filter(Boolean);
-const canUseEditor = ["localhost", "127.0.0.1", ""].includes(window.location.hostname) || window.location.protocol === "file:";
+const canUseEditor = !document.querySelector('meta[name="portfolio-preview"]') && (["localhost", "127.0.0.1", ""].includes(window.location.hostname) || window.location.protocol === "file:");
 if (canUseEditor) {
   document.body.classList.add("can-edit");
 }
@@ -1151,7 +1151,7 @@ linkedCards.forEach((card) => {
   });
 
   card.addEventListener("keydown", (event) => {
-    if (event.key !== "Enter") return;
+    if (event.target !== card || event.key !== "Enter") return;
     event.preventDefault();
     openCardLink();
   });

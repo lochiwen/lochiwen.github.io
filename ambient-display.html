@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A browser-based display with movable modules, multilingual learning content, and separate viewing and editing modes.">
+<title>Ambient Display Case Study | Chi Wen (Michelle) Lo</title>
+<link rel="stylesheet" href="styles.css?v=76">
+<link rel="stylesheet" href="product-case-studies.css?v=7">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="index.html#top" aria-label="Back to portfolio home">
+<span class="brand-mark">CL</span>
+<span>
+<strong>Chi Wen (Michelle) Lo</strong>
+<small>Experience Designer</small>
+</span>
+</a>
+<nav class="nav-links" aria-label="Primary navigation">
+<a href="index.html#work">Work</a>
+<a href="index.html#fit">Job Fit</a>
+<a href="index.html#experience">Experience</a>
+<a href="index.html#contact">Contact</a>
+</nav>
+</header>
+<main>
+<section class="case-study case-study-page product-case" aria-labelledby="case-title">
+<a class="back-link" href="index.html#work">Back to projects</a>
+<div class="case-study-hero">
+<p class="section-kicker">Modular Ambient Information Display</p>
+<h1 id="case-title">Ambient Display</h1>
+<p class="product-lede">Turn an idle screen into a calm, customizable space for time, learning, and reflection.</p>
+<div class="case-study-actions">
+<a class="button primary" href="https://ambient-display.replit.app" target="_blank" rel="noopener noreferrer">Live Demo<span class="sr-only"> (opens in a new tab)</span>
+</a>
+</div>
+<p class="prototype-note">Early release · UI/UX refinement ongoing</p>
+</div>
+<nav class="case-jump-links" aria-label="Case study sections">
+<a href="#overview">Overview</a>
+<a href="#context">Context</a>
+<a href="#features">Features</a>
+<a href="#experience">User journey</a>
+<a href="#decisions">Decisions</a>
+<a href="#implementation">Development</a>
+<a href="#status">Status &amp; next steps</a>
+</nav>
+<div class="case-study-grid product-context-grid">
+<article class="case-panel" id="overview">
+<p class="section-kicker">Product overview</p>
+<h2>How can a display remain calm during everyday use while still giving people meaningful control?</h2>
+<p>I explored a product for secondary monitors and idle tablets: useful information that can be read at a glance, with brief opportunities for language learning or reflection. The central design tension was customization versus distraction. A flexible layout should not leave editing controls competing with the content during normal use.</p>
+<p>The initial audience is people who want time, language content, and reflection prompts in their surrounding workspace. The learning experience is an early design hypothesis; learning gains and sustained use have not been measured.</p>
+<dl class="facts-list product-facts">
+<div>
+<dt>My role</dt>
+<dd>Independent product designer and product owner. I defined the display concept, visual direction, layout requirements, and interaction refinements, with Replit Agent supporting the frontend build.</dd>
+</div>
+</dl>
+</article>
+<aside class="case-panel" id="context" aria-labelledby="context-title">
+<p class="section-kicker">At a glance</p>
+<h2 id="context-title">Product Context</h2>
+<dl class="facts-list">
+<div>
+<dt>Audience</dt>
+<dd>People who want glanceable information and brief opportunities for language learning or reflection in their everyday workspace.</dd>
+</div>
+<div>
+<dt>Core problem</dt>
+<dd>A customizable information display can become distracting if editing controls compete with the content during normal viewing.</dd>
+</div>
+<div>
+<dt>Use context</dt>
+<dd>Turn a secondary monitor or idle tablet into an ambient display, then adjust its content and layout when needs change.</dd>
+</div>
+<div>
+<dt>Product format</dt>
+<dd>A modular browser application with separate viewing and layout modes. No account is required; settings stay in the current browser.</dd>
+</div>
+<div>
+<dt>Project setting</dt>
+<dd>Independent, self-employed product development, publicly deployed on Replit as an early functional version.</dd>
+</div>
+<div>
+<dt>Validation</dt>
+<dd>The calm-display and learning benefits are design hypotheses. Sustained use, learning outcomes, and complete real-device behavior have not been validated.</dd>
+</div>
+</dl>
+</aside>
+</div>
+<figure class="product-screenshot">
+<a href="assets/case-studies/ambient-display-spanish-view.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size display-mode screenshot">
+<img src="assets/case-studies/ambient-display-spanish-view.png" width="1279" height="872" alt="Ambient Display in viewing mode, with an analog clock beside the Spanish word sencillo, its English meaning, and a bilingual example sentence." loading="lazy">
+</a>
+<figcaption><strong>Everyday viewing.</strong> A clock sits beside a Spanish vocabulary module with an English meaning, example sentence, and pronunciation controls. Layout handles stay hidden so attention remains on the content.</figcaption>
+</figure>
+<article class="case-panel" id="features" aria-labelledby="features-title">
+<div class="case-panel-heading">
+<p class="section-kicker">Product capabilities &amp; direction</p>
+<h2 id="features-title">Key Features</h2>
+<p>The page–module–field structure connects spatial customization with learning and reflection.</p>
+</div>
+<div class="feature-legend" aria-label="Feature status legend">
+<span class="feature-legend-item"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.5a7.5 7.5 0 0 0 0 15Z" fill="currentColor"/></svg>Partially implemented</span>
+</div>
+<ol class="feature-list approved-feature-list">
+<li>
+<section aria-labelledby="feature-1-title">
+<div class="feature-heading">
+<h3 class="feature-title" id="feature-1-title">Modular Page–Module–Field Architecture</h3>
+</div>
+<span class="feature-description">Organize information through independently configurable pages, modules, and individual content fields.</span>
+</section>
+</li>
+<li>
+<section aria-labelledby="feature-2-title">
+<div class="feature-heading">
+<h3 class="feature-title" id="feature-2-title">Direct-Manipulation Layout Editor</h3>
+</div>
+<span class="feature-description">Customize spatial layouts by repositioning and resizing individual information modules through direct visual interaction.</span>
+</section>
+</li>
+<li>
+<section aria-labelledby="feature-3-title">
+<div class="feature-heading has-status">
+<h3 class="feature-title" id="feature-3-title">Proficiency-Aware Language Learning</h3>
+<span class="feature-status-icon" role="img" aria-label="Partially implemented" title="Partially implemented" data-status="partial"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.5a7.5 7.5 0 0 0 0 15Z" fill="currentColor"/></svg></span>
+</div>
+<span class="feature-description">Personalize English and Japanese learning content according to the learner&#x27;s language proficiency and preferences.</span>
+</section>
+</li>
+<li>
+<section aria-labelledby="feature-4-title">
+<div class="feature-heading has-status">
+<h3 class="feature-title" id="feature-4-title">Configurable Content &amp; Page Rotation</h3>
+<span class="feature-status-icon" role="img" aria-label="Partially implemented" title="Partially implemented" data-status="partial"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.5a7.5 7.5 0 0 0 0 15Z" fill="currentColor"/></svg></span>
+</div>
+<span class="feature-description">Independently control how learning content and display pages rotate over time, enabling recurring exposure within everyday routines.</span>
+</section>
+</li>
+<li>
+<section aria-labelledby="feature-5-title">
+<div class="feature-heading">
+<h3 class="feature-title" id="feature-5-title">Contextual Vocabulary Learning</h3>
+</div>
+<span class="feature-description">Combine vocabulary, pronunciation, contextual examples, translations, and language-specific reading aids within customizable learning modules.</span>
+</section>
+</li>
+<li>
+<section aria-labelledby="feature-6-title">
+<div class="feature-heading">
+<h3 class="feature-title" id="feature-6-title">Low-Distraction Ambient Experience</h3>
+</div>
+<span class="feature-description">Integrate everyday information, language learning, and personal reflection into a customizable display without requiring continuous active interaction.</span>
+</section>
+</li>
+</ol>
+<p class="feature-scope">These capabilities describe an early configurable display. The content collection is small, and learning outcomes and sustained use have not been measured.</p>
+</article>
+<article class="case-panel" id="experience">
+<p class="section-kicker">Experience design</p>
+<h2>From first visit to everyday use</h2>
+<ol class="product-flow">
+<li>
+<h3>Start in display mode</h3>
+<p>See the configured modules with a minimal control bar that fades from view.</p>
+</li>
+<li>
+<h3>Arrange the space</h3>
+<p>Enter layout mode to move and resize modules on a collision-aware grid.</p>
+</li>
+<li>
+<h3>Choose the content</h3>
+<p>Configure pages, modules, fields, themes, and rotation settings, with English and Traditional Chinese interface options.</p>
+</li>
+<li>
+<h3>Return to a quiet display</h3>
+<p>Leave editing mode and keep the chosen layout. Narrow screens switch to a vertical reading arrangement.</p>
+</li>
+</ol>
+</article>
+<figure class="product-screenshot">
+<a href="assets/case-studies/ambient-display-spanish-layout.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size layout editor screenshot">
+<img src="assets/case-studies/ambient-display-spanish-layout.png" width="1278" height="874" alt="Layout mode showing the same clock and Spanish vocabulary modules, with the vocabulary module selected and resize handles visible." loading="lazy">
+</a>
+<figcaption><strong>Arrange the space.</strong> Layout mode reveals module boundaries and resize handles around the same content. Users can adjust its position and size, then select Done to return to the display.</figcaption>
+</figure>
+<figure class="product-screenshot">
+<a href="assets/case-studies/ambient-display-page-settings.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size page customization screenshot">
+<img src="assets/case-studies/ambient-display-page-settings.png" width="1265" height="874" alt="The Customize panel with Pages selected, showing page order, base layout, page dwell, and clock and Spanish modules; Rotation is available as a separate tab." loading="lazy">
+</a>
+<figcaption><strong>Configure what appears next.</strong> The Pages panel organizes the page sequence, each page’s modules, and an optional dwell time for timed rotation. A separate Rotation tab provides rotation settings. Together, these controls define what appears and when, while layout mode determines where it sits.</figcaption>
+</figure>
+<article class="case-panel" id="decisions">
+<p class="section-kicker">Product decisions &amp; trade-offs</p>
+<h2>What shaped the first version</h2>
+<div class="decision-list">
+<section>
+<h3>Separate viewing from editing</h3>
+<p>I specified distinct display and layout modes so grid lines and resize handles appear only when arranging the screen.</p>
+<p class="tradeoff">
+<strong>Trade-off:</strong> Customization takes an explicit step, keeping the everyday view less busy.</p>
+</section>
+<section>
+<h3>Constrain the layout</h3>
+<p>A 24-by-12 grid supports movement and resizing while preventing module overlap and keeping modules within the canvas.</p>
+<p class="tradeoff">
+<strong>Trade-off:</strong> The constraint gives up arbitrary overlapping composition in exchange for more predictable layouts.</p>
+</section>
+<section>
+<h3>Keep the first version in the browser</h3>
+<p>The app stores settings locally and uses browser speech capabilities, with no product backend or runtime language model.</p>
+<p class="tradeoff">
+<strong>Trade-off:</strong> This reduces infrastructure needs and removes sign-in friction, but settings do not sync between devices.</p>
+</section>
+</div>
+</article>
+<article class="case-panel" id="implementation">
+<p class="section-kicker">From requirements to a working product</p>
+<h2>AI-assisted build, product-led iteration</h2>
+<p>I selected the visual direction, defined the page–module–field hierarchy, and specified drag, resize, and mode-switching behavior. During iteration, I removed a duplicate page-switching control to clarify navigation while preserving module positions and sizes. The deployed prototype turns those requirements into an inspectable interaction model.</p>
+<h3 class="technical-heading">Implementation</h3>
+<p>React, TypeScript, and Vite deliver a frontend-only application. Local browser storage holds preferences; browser speech synthesis and audio support pronunciation and sound. AI assisted development, but the running product does not call a language model. Learning and reflection content comes from a small seeded collection.</p>
+</article>
+<article class="case-panel" id="status">
+<p class="section-kicker">Current status</p>
+<h2>Built to explore. Still being validated.</h2>
+<p>Publicly deployed early functional version. Project records include type checks, layout-logic checks, and desktop, tablet, and mobile screenshots. These do not replace complete real-device touch and cross-browser testing. The content library is small; no formal user research, competitive analysis, or measured learning outcomes are documented.</p>
+<p>Proficiency settings currently filter a small seeded collection; the prototype does not track mastery. Learning content advances with page changes or manual input; independent content timing remains planned.</p>
+<h3 class="technical-heading">Next steps</h3>
+<ul class="next-steps">
+<li>
+<strong>Test on real devices.</strong> Check touch dragging, resizing, speech availability, and narrow-screen reading on representative devices.</li>
+<li>
+<strong>Validate the calm-display concept.</strong> Observe setup and everyday viewing to learn whether controls, content density, and rotation are understandable.</li>
+<li>
+<strong>Prioritize the next extension.</strong> Evaluate demand for a larger content library and portable settings before adding more modules.</li>
+</ul>
+</article>
+<div class="case-ending">
+<a class="button primary" href="https://ambient-display.replit.app" target="_blank" rel="noopener noreferrer">Live Demo<span class="sr-only"> (opens in a new tab)</span>
+</a>
+<a class="button secondary" href="index.html#work">Explore other products</a>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<span>Chi Wen (Michelle) Lo</span>
+<span>Ambient Display Case Study</span>
+</footer>
+<script src="script.js?v=52">
+</script>
+</body>
+</html>

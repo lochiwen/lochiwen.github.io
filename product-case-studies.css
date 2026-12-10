@@ -1,0 +1,53 @@
+/* Additional styles for the three product case study pages. */
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
+.product-case { padding-top:42px; --feature-status-color: #b45309; }
+.product-case .case-study-hero h1 { font-size:clamp(2.8rem,6vw,5.4rem); line-height:1.05; }
+.product-case .case-study-hero .product-lede { max-width:780px; font-size:clamp(1.15rem,2vw,1.5rem); color:var(--graphite); margin:20px 0; }
+.product-case .case-study-hero .prototype-note { font-size:.9rem; font-weight:700; color:var(--teal); margin:18px 0 6px; }
+.product-case .case-study-hero .demo-access { font-size:.9rem; color:var(--graphite); margin:0; max-width:760px; }
+.case-jump-links { display:flex; flex-wrap:wrap; gap:12px 20px; max-width:940px; margin:28px auto; padding:18px 0; border-block:1px solid var(--line); }
+.case-jump-links a { font-size:.94rem; font-weight:700; text-decoration:underline; text-underline-offset:4px; }
+.product-case .section-kicker { font-size:.88rem; margin:0 0 14px; color:var(--teal); }
+.product-case .case-panel h2 { font-size:clamp(1.6rem,3vw,2.25rem); line-height:1.17; margin:0 0 20px; max-width:780px; }
+.product-case .case-panel p { max-width:80ch; line-height:1.65; }
+.product-case .case-panel { padding:clamp(22px,4vw,38px); }
+.product-facts { margin-top:26px; padding-top:24px; border-top:1px solid var(--line); }
+.product-flow { list-style:none; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; padding:0; margin:24px 0 0; }
+.product-flow li { padding:20px; background:var(--mist); border:1px solid var(--line); border-radius:8px; }
+.product-flow h3, .decision-list h3 { margin:0 0 10px; line-height:1.35; }
+.decision-list { display:grid; gap:24px; }
+.decision-list section + section { border-top:1px solid var(--line); padding-top:24px; }
+.product-case .tradeoff { margin-top:12px; padding-left:16px; border-left:3px solid var(--coral); }
+.technical-heading { margin:26px 0 12px; }
+.next-steps { padding-left:1.15rem; margin:0; display:grid; gap:12px; color:var(--graphite); line-height:1.65; }
+.case-ending { display:flex; flex-wrap:wrap; gap:12px; max-width:940px; margin:28px auto 0; }
+.product-case [id] { scroll-margin-top:140px; }
+.product-case a:focus-visible { outline:3px solid var(--teal); outline-offset:5px; }
+@media(max-width:640px) { .product-flow { grid-template-columns:1fr; } .product-case { padding-top:24px; } .case-jump-links { gap:14px; } .product-case .case-study-actions .button { width:100%; } }
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .product-case .button { transition:none; } }
+
+.product-screenshot { max-width:940px; margin:28px auto; }
+.product-screenshot a { display:block; }
+.product-screenshot img { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:8px; }
+.product-screenshot figcaption { margin-top:12px; max-width:82ch; font-size:.92rem; line-height:1.55; color:var(--graphite); }
+
+/* Context facts and numbered features reuse the existing case study patterns. */
+.product-case .product-context-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.product-case .product-context-grid > .case-panel { min-width: 0; }
+.product-case .feature-list li { min-height: 0; }
+.product-case .feature-list span { line-height: 1.6; }
+.product-case .feature-scope { margin-top: 20px; }
+@media(max-width:920px) { .product-case .product-context-grid { grid-template-columns: 1fr; } }
+
+/* Feature titles and complete descriptions share the same left edge as Glossary. */
+.product-case .approved-feature-list li { padding: 20px 18px 18px 58px; }
+.product-case .approved-feature-list li::before { top: 18px; left: 18px; }
+.product-case .approved-feature-list .feature-title { margin: 0; font-size: 1rem; line-height: 1.5; min-width: 0; }
+
+.product-case .approved-feature-list .feature-heading { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+.product-case .approved-feature-list .feature-heading.has-status { padding-right: 28px; }
+.product-case .approved-feature-list .feature-status-icon { position: absolute; top: 22px; right: 20px; display: inline-flex; width: 20px; height: 20px; margin: 0; color: var(--feature-status-color); }
+.product-case .feature-status-icon svg { display: block; width: 20px; height: 20px; }
+.product-case .feature-legend { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0 0 18px; color: var(--graphite); font-size: .86rem; }
+.product-case .feature-legend-item { display: inline-flex; align-items: center; gap: 7px; }
+.product-case .feature-legend-item svg { width: 20px; height: 20px; flex: none; color: var(--feature-status-color); }

@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A small-group reading platform that brings book discovery, schedule compatibility, and club coordination into one experience.">
+<title>Libera Case Study | Chi Wen (Michelle) Lo</title>
+<link rel="stylesheet" href="styles.css?v=76">
+<link rel="stylesheet" href="product-case-studies.css?v=7">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="index.html#top" aria-label="Back to portfolio home">
+<span class="brand-mark">CL</span>
+<span>
+<strong>Chi Wen (Michelle) Lo</strong>
+<small>Experience Designer</small>
+</span>
+</a>
+<nav class="nav-links" aria-label="Primary navigation">
+<a href="index.html#work">Work</a>
+<a href="index.html#fit">Job Fit</a>
+<a href="index.html#experience">Experience</a>
+<a href="index.html#contact">Contact</a>
+</nav>
+</header>
+<main>
+<section class="case-study case-study-page product-case" aria-labelledby="case-title">
+<a class="back-link" href="index.html#work">Back to projects</a>
+<div class="case-study-hero">
+<p class="section-kicker">Personalized Book Club Matching Platform</p>
+<h1 id="case-title">Libera</h1>
+<p class="product-lede">Find a reading group that fits your interests, language, and available time.</p>
+<div class="case-study-actions">
+<a class="button primary" href="https://libera-club.replit.app" target="_blank" rel="noopener noreferrer">Product Overview<span class="sr-only"> (opens in a new tab)</span>
+</a>
+<a class="button secondary" href="https://libera-club.replit.app/clubs" target="_blank" rel="noopener noreferrer">Live Demo<span class="sr-only"> (opens in a new tab)</span>
+</a>
+</div>
+<p class="prototype-note">Early release · UI/UX refinement ongoing</p>
+</div>
+<nav class="case-jump-links" aria-label="Case study sections">
+<a href="#overview">Overview</a>
+<a href="#context">Context</a>
+<a href="#features">Features</a>
+<a href="#experience">User journey</a>
+<a href="#decisions">Decisions</a>
+<a href="#implementation">Development</a>
+<a href="#status">Status &amp; next steps</a>
+</nav>
+<div class="case-study-grid product-context-grid">
+<article class="case-panel" id="overview">
+<p class="section-kicker">Product overview</p>
+<h2>How might readers judge whether a book club fits their life before committing to it?</h2>
+<p>A shared interest in a book is only part of a workable reading group. Language, reading pace, weekly availability, and meeting time also shape whether someone can participate. I framed Libera around this coordination problem, with small online groups and three ways to read together: the same book, a shared theme, or each reader’s own book.</p>
+<p>The initial target audience is adult readers who want discussion and a manageable reading rhythm, including readers coordinating across languages and time zones. These are product assumptions from the specification, not validated research findings.</p>
+<dl class="facts-list product-facts">
+<div>
+<dt>My role</dt>
+<dd>Independent product designer and product owner. I defined the product requirements and interaction rules, then used Replit Agent to build and iterate on the working application.</dd>
+</div>
+</dl>
+</article>
+<aside class="case-panel" id="context" aria-labelledby="context-title">
+<p class="section-kicker">At a glance</p>
+<h2 id="context-title">Product Context</h2>
+<dl class="facts-list">
+<div>
+<dt>Audience</dt>
+<dd>Readers looking for small-group discussion, including people reading in different languages or coordinating across time zones.</dd>
+</div>
+<div>
+<dt>Core problem</dt>
+<dd>Shared reading interests do not guarantee a workable club. Readers also need compatible schedules, reading commitments, and languages.</dd>
+</div>
+<div>
+<dt>Use context</dt>
+<dd>Find a group before committing; plan reading around personal pace and availability; coordinate recurring meetings with other members.</dd>
+</div>
+<div>
+<dt>Product format</dt>
+<dd>A browser-based book club platform. Guest discovery is public; joining, hosting, and private reading preferences require sign-in.</dd>
+</div>
+<div>
+<dt>Project setting</dt>
+<dd>Independent, self-employed product development, publicly deployed on Replit as an early functional version.</dd>
+</div>
+<div>
+<dt>Validation</dt>
+<dd>Target needs remain product hypotheses. Formal user interviews and market validation are not documented; full product QA is still in progress.</dd>
+</div>
+</dl>
+</aside>
+</div>
+<figure class="product-screenshot">
+<a href="assets/case-studies/libera-discovery.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size libera screenshot">
+<img src="assets/case-studies/libera-discovery.png" width="1440" height="1000" alt="Libera guest discovery with search, format and reading filters, and club cards." loading="lazy">
+</a>
+<figcaption>Live guest discovery in English. The displayed club content is demonstration data, not evidence of adoption.</figcaption>
+</figure>
+<article class="case-panel" id="features" aria-labelledby="features-title">
+<div class="case-panel-heading">
+<p class="section-kicker">Product capabilities &amp; direction</p>
+<h2 id="features-title">Key Features</h2>
+<p>The feature selection focuses on helping readers judge fit before joining.</p>
+</div>
+<div class="feature-legend" aria-label="Feature status legend">
+<span class="feature-legend-item"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.5a7.5 7.5 0 0 0 0 15Z" fill="currentColor"/></svg>Partially implemented</span>
+<span class="feature-legend-item"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2.3 2.3"/></svg>Planned</span>
+</div>
+<ol class="feature-list approved-feature-list">
+<li>
+<section aria-labelledby="feature-1-title">
+<div class="feature-heading">
+<h3 class="feature-title" id="feature-1-title">Personalized Club Discovery &amp; Matching</h3>
+</div>
+<span class="feature-description">Discover book clubs based on reading interests, language preferences, availability, and participation preferences.</span>
+</section>
+</li>
+<li>
+<section aria-labelledby="feature-2-title">
+<div class="feature-heading">
+<h3 class="feature-title" id="feature-2-title">Flexible Reading Formats</h3>
+</div>
+<span class="feature-description">Support different ways of reading together, including shared-book reading, theme-based exploration, and bring-your-own-book formats.</span>
+</section>
+</li>
+<li>
+<section aria-labelledby="feature-3-title">
+<div class="feature-heading has-status">
+<h3 class="feature-title" id="feature-3-title">Personalized Reading Workload Estimation</h3>
+<span class="feature-status-icon" role="img" aria-label="Partially implemented" title="Partially implemented" data-status="partial"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.5a7.5 7.5 0 0 0 0 15Z" fill="currentColor"/></svg></span>
+</div>
+<span class="feature-description">Help readers find book clubs with manageable reading workloads based on their preferred weekly reading commitment and/or results from an optional reading speed assessment.</span>
+</section>
+</li>
+<li>
+<section aria-labelledby="feature-4-title">
+<div class="feature-heading has-status">
+<h3 class="feature-title" id="feature-4-title">AI-Assisted Reading Schedule Planning</h3>
+<span class="feature-status-icon" role="img" aria-label="Planned: future development" title="Planned: future development" data-status="planned"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2.3 2.3"/></svg></span>
+</div>
+<span class="feature-description">Help club organizers develop realistic reading schedules based on book length, meeting frequency, and expected reading commitment.</span>
+</section>
+</li>
+<li>
+<section aria-labelledby="feature-5-title">
+<div class="feature-heading has-status">
+<h3 class="feature-title" id="feature-5-title">AI-Assisted Thematic Alignment</h3>
+<span class="feature-status-icon" role="img" aria-label="Planned: future development" title="Planned: future development" data-status="planned"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2.3 2.3"/></svg></span>
+</div>
+<span class="feature-description">Help participants evaluate whether their selected books align with a club&#x27;s discussion theme while preserving their freedom of choice.</span>
+</section>
+</li>
+<li>
+<section aria-labelledby="feature-6-title">
+<div class="feature-heading">
+<h3 class="feature-title" id="feature-6-title">Cross-Language &amp; Time-Zone Participation</h3>
+</div>
+<span class="feature-description">Support book club participation across different reading languages, discussion languages, and geographic locations.</span>
+</section>
+</li>
+</ol>
+<p class="feature-scope">The AI capabilities above describe future product direction. The current release uses rules, manual planning, and bounded reading estimates.</p>
+</article>
+<article class="case-panel" id="experience">
+<p class="section-kicker">Experience design</p>
+<h2>From first visit to everyday use</h2>
+<ol class="product-flow">
+<li>
+<h3>Explore a suitable group</h3>
+<p>Browse and filter clubs by reading format, language, reading commitment, and meeting details before signing in.</p>
+</li>
+<li>
+<h3>Check the commitment</h3>
+<p>Inspect a club’s schedule and book information. Compare meeting times with personal availability and use reading estimates where supported.</p>
+</li>
+<li>
+<h3>Join or host</h3>
+<p>Apply to a club or create one through a guided flow. Hosts define the schedule, group size, and membership questions.</p>
+</li>
+<li>
+<h3>Read and coordinate</h3>
+<p>Approved members can discuss the book, track attendance, propose a postponement, and complete the club with feedback.</p>
+</li>
+</ol>
+</article>
+<article class="case-panel" id="decisions">
+<p class="section-kicker">Product decisions &amp; trade-offs</p>
+<h2>What shaped the first version</h2>
+<div class="decision-list">
+<section>
+<h3>Start with a dependable core</h3>
+<p>I prioritized discovery, club formats, private reading preferences, and time-zone-aware scheduling before AI-generated reading plans. This made the first version useful without depending on model output.</p>
+<p class="tradeoff">
+<strong>Trade-off:</strong> AI scheduling remains deferred; the current matching experience uses filters and availability rules.</p>
+</section>
+<section>
+<h3>Make uncertainty visible</h3>
+<p>Reading effort varies by language, edition, and reader. The current detailed-estimate pilot is deliberately limited to two verified English public-domain books; other books need different labels or reference values.</p>
+<p class="tradeoff">
+<strong>Trade-off:</strong> Limited coverage is preferable to presenting unsupported precision.</p>
+</section>
+<section>
+<h3>Separate discovery from membership</h3>
+<p>Visitors can evaluate clubs before creating an account. Private preferences and member-only information stay outside the public discovery response.</p>
+<p class="tradeoff">
+<strong>Trade-off:</strong> The public experience demonstrates fit, while joining and collaboration require authentication.</p>
+</section>
+</div>
+</article>
+<article class="case-panel" id="implementation">
+<p class="section-kicker">From requirements to a working product</p>
+<h2>AI-assisted build, product-led iteration</h2>
+<p>I translated the concept into phased requirements, refined rules for club formats and reading commitments, and reviewed AI-assisted implementation against those rules. Later iterations added guest discovery and clearer distinctions between verified book data, estimates, and search links.</p>
+<h3 class="technical-heading">Implementation</h3>
+<p>React and TypeScript support the interface; an Express API and PostgreSQL database support clubs, membership, and reading preferences. Google Books and Open Library provide book-related information. Time-zone handling accounts for daylight saving changes. No live language-model integration powers the current product.</p>
+</article>
+<article class="case-panel" id="status">
+<p class="section-kicker">Current status</p>
+<h2>Built to explore. Still being validated.</h2>
+<p>Publicly deployed early functional version. The codebase includes automated checks for scheduling, privacy boundaries, and reading estimates, but full product QA and interface refinement remain in progress. Demonstration club content is not evidence of customer adoption. No formal user interviews, competitive study, or market outcomes are documented.</p>
+<h3 class="technical-heading">Next steps</h3>
+<ul class="next-steps">
+<li>
+<strong>Validate the core assumption.</strong> Observe readers finding a suitable club and checking its time commitment; learn which information changes their decision.</li>
+<li>
+<strong>Finish quality checks.</strong> Review multilingual mobile layouts, keyboard interaction, sign-in transitions, and the complete host/member journey.</li>
+<li>
+<strong>Expand only with evidence.</strong> Assess whether better book coverage or AI scheduling addresses the most important observed gap.</li>
+</ul>
+</article>
+<div class="case-ending">
+<a class="button primary" href="https://libera-club.replit.app" target="_blank" rel="noopener noreferrer">Product Overview<span class="sr-only"> (opens in a new tab)</span>
+</a>
+<a class="button secondary" href="index.html#work">Explore other products</a>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<span>Chi Wen (Michelle) Lo</span>
+<span>Libera Case Study</span>
+</footer>
+<script src="script.js?v=52">
+</script>
+</body>
+</html>
