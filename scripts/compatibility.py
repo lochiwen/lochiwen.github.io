@@ -136,4 +136,5 @@ def main():
     except Exception as error:
         print('::error::'+str(error));raise
 
-if __name__=='__main__':main()
+if __name__=='__main__':
+    raise SystemExit('Automatic compatibility synchronization is paused by the owner. Preserve current public files; use read-only audits instead.')
