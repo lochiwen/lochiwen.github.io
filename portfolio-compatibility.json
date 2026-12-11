@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "canonical": "https://lochiwen.github.io/",
+  "primary_resume": "assets/chi-wen-michelle-lo-resume-2026.pdf",
+  "resume_aliases": [
+    "assets/chi-wen-michelle-lo-resume-2026.pdf",
+    "assets/chi-wen-michelle-lo-resume.pdf"
+  ],
+  "resume_sha256": "4b90fe0961c293ed0d95ef063e94816d2b8da1c328cdc26422ddeaeb923da9a4",
+  "resume_bytes": 95732,
+  "routes": [
+    "ai-spiritual-advisor.html",
+    "ambient-display.html",
+    "glossary.html",
+    "index.html",
+    "interactive-annotation-hub.html",
+    "libera.html",
+    "lingua-quest.html",
+    "mental-health-workshop.html",
+    "smart-audio-transcript-player.html",
+    "toefl-ai-writing-tutor.html"
+  ]
+}
