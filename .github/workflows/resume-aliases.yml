@@ -5,6 +5,11 @@ on:
     types: [completed]
     branches: [master]
   workflow_dispatch:
+    inputs:
+      force_legacy_sync:
+        description: Test cross-repository notification with the current approved PDF
+        type: boolean
+        default: false
 permissions:
   contents: write
   pages: write
@@ -25,7 +30,7 @@ jobs:
         with:
           ref: master
       - name: Test PDF-only synchronization
-        run: python3 -m unittest discover -s scripts -p test_resume_sync.py -v
+        run: python3 -m unittest discover -s scripts -p 'test_*.py' -v
       - name: Prepare PDF aliases without changing website content
         id: prepare
         run: python3 scripts/resume_sync.py prepare --mode canonical --root . --output "$RUNNER_TEMP/portfolio-site" --commit
@@ -41,6 +46,16 @@ jobs:
         if: steps.prepare.outputs.deploy_needed == 'true'
       - name: Verify actual public PDF downloads
         run: python3 scripts/resume_sync.py verify --mode canonical --root . --attempts 12
+      - name: Notify legacy PDFs only when needed and verify completion
+        env:
+          SYNC_NEW_RESUME_TO_OLD_PORTFOLIO_TOKEN: ${{ secrets.SYNC_NEW_RESUME_TO_OLD_PORTFOLIO_TOKEN }}
+          FORCE_LEGACY_SYNC: true # One-time activation test; remove after verified dispatch
+        run: |
+          if [ "$FORCE_LEGACY_SYNC" = "true" ]; then
+            python3 scripts/notify_legacy.py --root . --force
+          else
+            python3 scripts/notify_legacy.py --root .
+          fi
       - name: Report synchronization or verification failure
         if: failure()
         run: |
