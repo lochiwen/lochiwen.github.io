@@ -30,7 +30,7 @@ class ResumeSyncTests(unittest.TestCase):
     @patch.object(sync, 'fetch', return_value=NEW)
     def test_legacy_updates_pdf_only_and_noop_is_stable(self, fetch):
         changed, sha = sync.prepare(self.root, 'legacy')
-        self.assertEqual(set(changed), {*sync.ALIASES, sync.STATE})
+        self.assertEqual(set(changed), set(sync.ALIASES))
         self.assertEqual(sync.prepare(self.root, 'legacy')[0], [])
         for name in sync.ALIASES:
             self.assertEqual((self.root / name).read_bytes(), NEW)
@@ -43,7 +43,7 @@ class ResumeSyncTests(unittest.TestCase):
                 sync.prepare(self.root, 'legacy')
             for name in sync.ALIASES:
                 self.assertEqual((self.root / name).read_bytes(), PDF)
-            self.assertFalse((self.root / sync.STATE).exists())
+            self.assertFalse((self.root / '.resume-sync-state.json').exists())
 
     @patch.object(sync, 'fetch', side_effect=OSError('network unavailable'))
     def test_network_failure_preserves_files(self, fetch):

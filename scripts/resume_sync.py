@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """PDF-only compatibility. Never edits portfolio pages or redirect stubs."""
 import argparse
-import datetime
 import hashlib
 import json
 import os
@@ -15,7 +14,6 @@ CANONICAL = 'https://lochiwen.github.io/'
 LEGACY = CANONICAL + 'chi-wen-michelle-lo-portfolio/'
 PRIMARY = 'assets/chi-wen-michelle-lo-resume-2026.pdf'
 ALIASES = (PRIMARY, 'assets/chi-wen-michelle-lo-resume.pdf')
-STATE = '.resume-sync-state.json'
 LIMIT = 20_000_000
 
 def digest(data):
@@ -67,15 +65,11 @@ def prepare(root, mode, expected_sha=None):
         raise ValueError('Public source no longer matches the requested PDF; no aliases changed')
     paths = ALIASES[1:] if mode == 'canonical' else ALIASES
     # Complete source and destination validation before touching either alias.
-    for name in (*paths, STATE):
+    for name in paths:
         safe_path(root, name)
     changed = []
     for name in paths:
         write_changed(root, name, data, changed)
-    if mode == 'legacy':
-        # Verified monthly activity keeps the public-repo schedule from going idle.
-        state = {'verified_month': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m'), 'resume_sha256': digest(data)}
-        write_changed(root, STATE, (json.dumps(state, indent=2) + '\n').encode(), changed)
     return changed, digest(data)
 
 def build(root, output):
@@ -93,7 +87,7 @@ def build(root, output):
 def commit(root, changed):
     if not changed:
         return
-    if not set(changed) <= {*ALIASES, STATE}:
+    if not set(changed) <= set(ALIASES):
         raise ValueError('Refusing to commit non-resume changes')
     def git(*args):
         return subprocess.run(['git', '-C', str(root), *args], check=True, capture_output=True, text=True).stdout.strip()

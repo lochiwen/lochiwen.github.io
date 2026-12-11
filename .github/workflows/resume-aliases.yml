@@ -49,7 +49,7 @@ jobs:
       - name: Notify legacy PDFs only when needed and verify completion
         env:
           SYNC_NEW_RESUME_TO_OLD_PORTFOLIO_TOKEN: ${{ secrets.SYNC_NEW_RESUME_TO_OLD_PORTFOLIO_TOKEN }}
-          FORCE_LEGACY_SYNC: true # One-time activation test; remove after verified dispatch
+          FORCE_LEGACY_SYNC: ${{ inputs.force_legacy_sync || false }}
         run: |
           if [ "$FORCE_LEGACY_SYNC" = "true" ]; then
             python3 scripts/notify_legacy.py --root . --force
