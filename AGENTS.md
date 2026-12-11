@@ -42,5 +42,15 @@ Previously distributed resume links must always lead to the latest corresponding
 
 - Preserve supplied resume PDFs byte-for-byte, including all embedded links. Update both current public resume aliases together, verify their hashes against the supplied original, and inspect all actual PDF link annotations. Do not regenerate or edit the PDF.
 - All portfolio links to the owner's LinkedIn profile use `https://www.linkedin.com/in/chi-wen-lo/`.
-- Preserve the old repository `lochiwen/chi-wen-michelle-lo-portfolio`. Audit legacy routes and propose per-page redirects and compatible asset handling before making changes there. Never delete it or silently overwrite its local uncommitted work.
+- Preserve the old repository `lochiwen/chi-wen-michelle-lo-portfolio`. It is now a compatibility-only repository: retain per-page redirects, existing assets, and automatic resume mirrors; never maintain a second copy of portfolio content there. Never delete it or silently overwrite its local uncommitted work.
 - Legacy compatibility work must not delay an authorized release of the current portfolio. Do not change third-party sharing permissions or account settings without explicit authorization.
+
+## Active legacy compatibility
+
+- The legacy homepage and each case study automatically redirect to the corresponding canonical page, preserving query strings and fragments. Preserve these stubs and Pages hosting. They require no update when canonical page content changes.
+- The only resume source to replace is `assets/chi-wen-michelle-lo-resume-2026.pdf`. The canonical workflow derives the other alias byte-for-byte; the legacy workflow mirrors both published aliases after validating the public manifest, PDF signature, size, and SHA-256.
+- `scripts/compatibility.py` is the shared maintenance implementation. Keep the canonical manifest and legacy mirror generated, not manually edited. Do not copy the actual site content to the legacy repository.
+- After the normal master/root Pages build, `.github/workflows/resume-aliases.yml` normalizes aliases and explicitly deploys a verified artifact. The legacy workflow checks every 30 minutes (GitHub scheduling can be delayed) and on legacy Pages publication/manual runs. A monthly verified state commit prevents the 60-day public-repository schedule inactivity timeout.
+- These workflows use only each repository's ephemeral GITHUB_TOKEN, with contents/write for derived aliases and pages/write plus id-token/write for deployment. Never add personal credentials. Read canonical public content without cross-repository write permission.
+- Every release must verify both current and legacy routes. Every resume replacement must verify all four public PDF aliases match the approved original; wait for the asynchronous mirror before claiming completion. Workflow errors must fail visibly in Actions and its step summary; investigate failures instead of marking a partial publication complete.
+- The monthly state commit and derived resume/redirect updates are maintenance authorized with this mechanism; future substantive site changes still require the owner's release authorization. Do not alter account-level notification or security settings without consent.

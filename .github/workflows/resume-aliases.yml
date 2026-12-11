@@ -1,0 +1,39 @@
+name: Maintain canonical resume aliases
+on:
+  workflow_run:
+    workflows: [pages build and deployment]
+    types: [completed]
+    branches: [master]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: canonical-resume-publication
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: https://lochiwen.github.io/
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: master
+      - name: Normalize aliases from the single approved resume and build
+        run: python3 scripts/compatibility.py prepare --mode canonical --root . --output "$RUNNER_TEMP/portfolio-site" --commit
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+        with:
+          path: ${{ runner.temp }}/portfolio-site
+      - uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+      - name: Verify the publicly delivered files
+        run: python3 scripts/compatibility.py verify --mode canonical --root . --attempts 12
+      - name: Report failed publication
+        if: failure()
+        run: |
+          echo '::error::Canonical resume compatibility failed. Review this run before sharing a new resume.'
+          echo 'Publication or public verification failed. Check the failing step; do not assume upload success means the public files are current.' >> "$GITHUB_STEP_SUMMARY"
