@@ -57,9 +57,9 @@ The Ambient Display case study uses three unchanged owner-supplied screenshots i
 
 The current page has two resume links, both pointing to `assets/chi-wen-michelle-lo-resume-2026.pdf`. An older publicly reachable alias, `assets/chi-wen-michelle-lo-resume.pdf`, also exists.
 
-Both filenames also remain publicly reachable beneath `https://lochiwen.github.io/chi-wen-michelle-lo-portfolio/assets/`. They remain byte-identical compatibility copies of the approved resume. Automatic synchronization is paused. Update these aliases during an authorized resume release using an isolated checkout or the GitHub connector; preserve the old local project’s uncommitted work.
+Both filenames also remain publicly reachable beneath `https://lochiwen.github.io/chi-wen-michelle-lo-portfolio/assets/`. They remain byte-identical compatibility copies of the approved resume. PDF-only automatic synchronization is enabled with the owner’s 2026-12-10 authorization. Update only the authoritative canonical PDF, then verify the workflows and all four public hashes. Preserve the old local project’s uncommitted work.
 
-When the owner supplies the new PDF, preserve the original bytes, formatting, and embedded hyperlinks. Back up both current PDFs privately, replace both public paths with identical supplied bytes to keep old URLs compatible, and verify the download hashes, opening behavior, and internal links. Do not regenerate a PDF or infer that the filename's year proves it is the latest version.
+When the owner supplies the new PDF, preserve the original bytes, formatting, and embedded hyperlinks. Back up the current PDFs privately, replace only `assets/chi-wen-michelle-lo-resume-2026.pdf` with the supplied bytes, and publish the authorized change. The workflows update the other three aliases. Verify all public download hashes, opening behavior, and internal links. Do not regenerate a PDF or infer that the filename's year proves it is the latest version.
 
 ## Recovery and deployment
 
@@ -82,13 +82,21 @@ The only content source is `lochiwen/lochiwen.github.io` (master/root). The old 
 
 Redirects use `location.replace(target + location.search + location.hash)`, a canonical link, a noscript refresh and a clickable fallback. This is a static-browser redirect, not an HTTP 301. With JavaScript disabled, the static fallback opens the right page but cannot retain arbitrary query/fragment values. Preserve old document and image URLs as resources rather than redirecting them all to the homepage.
 
-### Resume release without duplicate authoring
+### PDF-only automatic updates
 
-The owner supplies one approved original PDF. During that authorized release, use the same bytes for `assets/chi-wen-michelle-lo-resume-2026.pdf` and `assets/chi-wen-michelle-lo-resume.pdf` in the canonical repository and under the legacy URL prefix. A PDF path on GitHub Pages cannot use the HTML redirect stub while remaining a real PDF download. Existing copies are therefore compatibility assets, not independently edited resumes.
+The owner updates one authoritative file, `assets/chi-wen-michelle-lo-resume-2026.pdf`, in the canonical master branch during an authorized resume release. Never edit or regenerate its PDF contents. Its stable alias is `assets/chi-wen-michelle-lo-resume.pdf`; both paths also exist under the old `/chi-wen-michelle-lo-portfolio/` prefix. All four must deliver identical bytes.
 
-Automatic cross-repository synchronization is paused by the owner's latest instruction. Do not resume it or promise unattended synchronization. For the next resume update, update all four aliases in one release task and verify their public download hashes against the original. The owner need not edit an old website, but the release operator must handle these four URLs until a separately approved automatic mechanism exists.
+The canonical `resume-aliases.yml` runs after the normal `pages-build-deployment` workflow succeeds (or manually from Actions). It validates the primary PDF, copies its bytes to the canonical alias, commits only a changed alias, explicitly deploys the existing public files and verifies both public downloads. A GITHUB_TOKEN commit alone does not start a Pages build, so keep the explicit upload/deploy steps.
 
-Both workflow files now have only workflow_dispatch, read-only permissions and an always-skipped job. No push, workflow_run or schedule triggers remain. The saved script refuses CLI execution; its tests and Git history are retained. The public compatibility manifest is an explicitly marked snapshot, not a live sync status. Do not use it as proof of current delivery.
+The legacy `compatibility.yml` checks at minutes 17 and 47 of every hour, after its normal Pages build, or on manual Run workflow. It reads the two canonical **public** PDFs and rereads the primary to reject inconsistent deployments. It updates only its two PDFs and `.resume-sync-state.json`, then deploys its own unchanged redirect stubs/resources and verifies all four downloads. It does not copy canonical HTML, images or case studies. The shared implementation lives only in canonical `scripts/resume_sync.py`; the old broad compatibility script stays blocked.
+
+The monthly verified-state commit records only the month and PDF hash, preventing the public repository's scheduled workflow from becoming inactive after 60 days without activity. It is maintenance metadata, not a second content source. No-change checks skip deployment. GitHub may delay scheduled runs, so allow the next 30-minute check plus deployment time rather than promising an exact completion deadline.
+
+Security and failure handling: standard-library code validates PDF size/header/end marker, refuses symlink destinations, checks byte hashes, stages only allowed PDF/state paths, and uses non-force pushes plus a stale-checkout guard. Source or download failure leaves existing public copies intact. A post-deployment mismatch fails the run and is reported in its step summary. Failures are visible in Actions; email delivery depends on the owner's existing notification settings. The temporary built-in GITHUB_TOKEN is restricted to its own repository; no PAT, cross-repository write credential or paid service is needed. Keep action versions pinned.
+
+After replacement, check **Maintain canonical resume PDFs** in the canonical repository's Actions and **Sync legacy resume PDFs** in the legacy repository's Actions. Once both succeed, independently download the four URLs and compare SHA-256 with the approved original. If delayed, use Run workflow in the legacy Actions page; if failed, inspect the failing step, resolve the source/network/concurrent-edit issue and rerun. Never call a resume release complete solely because code was pushed. Automated checks validate bytes, not the correctness of links embedded in a newly supplied PDF; inspect those links separately at each resume release.
+
+Run `python3 -m unittest discover -s scripts -p test_resume_sync.py -v` for isolated future-update/failure tests. Recovery: restore maintenance files from a known-good commit without resetting unrelated work, or temporarily remove automatic triggers and retain the currently deployed PDFs. Report any pause explicitly; do not claim paused aliases still update unattended. Keep the older `portfolio-compatibility.json` as a historical snapshot only.
 
 ### Historical URL checks
 
