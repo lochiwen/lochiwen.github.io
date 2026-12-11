@@ -60,9 +60,11 @@ def write_changed(root, relative, data, changed):
         temporary.replace(path)
         changed.append(relative)
 
-def prepare(root, mode):
+def prepare(root, mode, expected_sha=None):
     root = root.resolve()
     data = pdf(safe_path(root, PRIMARY).read_bytes()) if mode == 'canonical' else public_source()
+    if expected_sha and digest(data) != expected_sha:
+        raise ValueError('Public source no longer matches the requested PDF; no aliases changed')
     paths = ALIASES[1:] if mode == 'canonical' else ALIASES
     # Complete source and destination validation before touching either alias.
     for name in (*paths, STATE):
@@ -115,6 +117,7 @@ def main():
     parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument('--output', type=Path)
     parser.add_argument('--commit', action='store_true')
+    parser.add_argument('--expected-sha', default='')
     parser.add_argument('--attempts', type=int, default=1)
     args = parser.parse_args()
     root = args.root.resolve()
@@ -122,7 +125,7 @@ def main():
         if args.command == 'prepare':
             if not args.output:
                 parser.error('--output required')
-            changed, sha = prepare(root, args.mode)
+            changed, sha = prepare(root, args.mode, args.expected_sha)
             needed = True
             if args.mode == 'legacy' and not changed:
                 try:
