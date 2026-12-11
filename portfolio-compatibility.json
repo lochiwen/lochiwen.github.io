@@ -19,5 +19,8 @@
     "mental-health-workshop.html",
     "smart-audio-transcript-player.html",
     "toefl-ai-writing-tutor.html"
-  ]
+  ],
+  "automatic_sync": "paused",
+  "snapshot_only": true,
+  "snapshot_date": "2026-12-10"
 }

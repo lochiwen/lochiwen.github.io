@@ -57,7 +57,7 @@ The Ambient Display case study uses three unchanged owner-supplied screenshots i
 
 The current page has two resume links, both pointing to `assets/chi-wen-michelle-lo-resume-2026.pdf`. An older publicly reachable alias, `assets/chi-wen-michelle-lo-resume.pdf`, also exists.
 
-Both filenames also remain publicly reachable beneath `https://lochiwen.github.io/chi-wen-michelle-lo-portfolio/assets/`. They are now maintained by the approved compatibility workflow in the old repository. Keep the old local project’s uncommitted work isolated; use the remote main branch or an isolated checkout for maintenance.
+Both filenames also remain publicly reachable beneath `https://lochiwen.github.io/chi-wen-michelle-lo-portfolio/assets/`. They remain byte-identical compatibility copies of the approved resume. Automatic synchronization is paused. Update these aliases during an authorized resume release using an isolated checkout or the GitHub connector; preserve the old local project’s uncommitted work.
 
 When the owner supplies the new PDF, preserve the original bytes, formatting, and embedded hyperlinks. Back up both current PDFs privately, replace both public paths with identical supplied bytes to keep old URLs compatible, and verify the download hashes, opening behavior, and internal links. Do not regenerate a PDF or infer that the filename's year proves it is the latest version.
 
@@ -78,17 +78,20 @@ The maintained public route list and authorization requirements live in `AGENTS.
 
 ## One content source, permanent legacy links
 
-The old repository is a compatibility layer, not a second portfolio. All homepage/case-study HTML is a small redirect stub to the corresponding canonical route. JavaScript preserves query and fragment; a noscript refresh and clickable fallback retain access when JavaScript is disabled (a static no-JavaScript refresh cannot preserve arbitrary query/fragment values). Do not remove old assets or disable Pages.
+The only content source is `lochiwen/lochiwen.github.io` (master/root). The old repository retains its main/root Pages site and redirect stubs. Old home and case-study URLs automatically open the corresponding latest canonical pages; changes to text, images, design or existing projects require no second-site update. Do not duplicate the website.
 
-### Updating the resume once
+Redirects use `location.replace(target + location.search + location.hash)`, a canonical link, a noscript refresh and a clickable fallback. This is a static-browser redirect, not an HTTP 301. With JavaScript disabled, the static fallback opens the right page but cannot retain arbitrary query/fragment values. Preserve old document and image URLs as resources rather than redirecting them all to the homepage.
 
-1. With the owner's approval, replace only `assets/chi-wen-michelle-lo-resume-2026.pdf` with the supplied original bytes; do not edit or regenerate it.
-2. Publish the authorized master commit as usual. The normal root Pages build finishes, then `Maintain canonical resume aliases` copies the same bytes to the other alias and deploys the website artifact. Generated `portfolio-compatibility.json` records routes, size and SHA-256.
-3. `Sync legacy compatibility` in the old repository checks at minutes 17 and 47 each hour, or after a legacy Pages build/manual run. It reads the canonical public manifest and PDFs, rejects inconsistent/non-PDF responses, and mirrors only resume aliases and redirect stubs. Existing images and documents remain intact. Usually the next scheduled check completes the mirror; GitHub schedules are not an immediate-delivery guarantee.
-4. Verify all four public URLs against the supplied file hash. Do not announce a completed resume release while old URLs still return the previous PDF. The two custom workflows fail visibly when public verification fails. GitHub notification delivery follows the owner's account settings; no private credentials or custom email service is used.
+### Resume release without duplicate authoring
 
-The legacy workflow makes one small verified state commit per calendar month so its public-repository schedule is not disabled after 60 inactive days. It uses the shared script from the canonical repository and its own temporary GITHUB_TOKEN. Both workflows commit only derived files, use non-force pushes, preserve concurrent edits, and explicitly deploy artifacts because bot-token commits do not trigger the ordinary Pages build. Branch publishing remains master/root (canonical) and main/root (legacy); custom deployments originate from those same branches.
+The owner supplies one approved original PDF. During that authorized release, use the same bytes for `assets/chi-wen-michelle-lo-resume-2026.pdf` and `assets/chi-wen-michelle-lo-resume.pdf` in the canonical repository and under the legacy URL prefix. A PDF path on GitHub Pages cannot use the HTML redirect stub while remaining a real PDF download. Existing copies are therefore compatibility assets, not independently edited resumes.
 
-Test maintenance changes with `python3 scripts/test_compatibility.py`. `compatibility.py prepare` requires an explicit new output directory and builds a public-only artifact, excluding Git/private review/tools. Use an isolated checkout for manual tests. A failed fetch/hash check stops before replacing files; a failed non-force push must be resolved after inspecting concurrent changes. A failed public check remains a failed release even if Pages uploaded successfully.
+Automatic cross-repository synchronization is paused by the owner's latest instruction. Do not resume it or promise unattended synchronization. For the next resume update, update all four aliases in one release task and verify their public download hashes against the original. The owner need not edit an old website, but the release operator must handle these four URLs until a separately approved automatic mechanism exists.
 
-Keep the GitHub Actions workflows enabled. If a permission or environment policy blocks deployment, report it and restore the approved mechanism rather than silently maintaining two websites. Re-run the relevant workflow after a corrected failure, then check public URLs in a signed-out browser.
+Both workflow files now have only workflow_dispatch, read-only permissions and an always-skipped job. No push, workflow_run or schedule triggers remain. The saved script refuses CLI execution; its tests and Git history are retained. The public compatibility manifest is an explicitly marked snapshot, not a live sync status. Do not use it as proof of current delivery.
+
+### Historical URL checks
+
+Before a change, review the affected current and legacy routes and the actual URI annotations in relevant resumes. After publication, verify the public page destination, expected content, query/fragment behavior, desktop/mobile display, PDF hashes and retained resources. Preserve original URL purpose. Fix owned URLs where possible; report third-party login walls, inaccessible private profile fields and unavailable sent attachments without modifying account settings.
+
+The old repository and published assets must not be deleted or disabled. Future URL changes must ship their compatibility handling at the same time. Keep the audit inventory and release evidence private, and distinguish actual public verification from code checks or deployment success.
